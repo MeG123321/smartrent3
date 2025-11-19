@@ -162,6 +162,7 @@ CREATE TABLE `rentals` (
   `start_date` date NOT NULL,
   `end_date` date NOT NULL,
   `price` decimal(10,2) NOT NULL,
+  `status` enum('active','completed','cancelled') NOT NULL DEFAULT 'active',
   `created_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 

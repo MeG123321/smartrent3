@@ -111,6 +111,27 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['send_message'])) {
       <p><?=nl2br(htmlspecialchars($prop['description'] ?? ''))?></p>
       <p>Właściciel: <?=htmlspecialchars($prop['owner_name'] ?? '—')?></p>
 
+      <!-- Przycisk rezerwacji -->
+      <?php if ($prop['is_rented'] == 1): ?>
+        <div class="alert alert-info" style="margin-top:12px">
+          <strong>Niedostępne</strong> — To mieszkanie jest obecnie wynajęte.
+        </div>
+      <?php else: ?>
+        <?php if (is_logged_in()): ?>
+          <?php if (isset($_SESSION['user_id']) && $_SESSION['user_id'] == $prop['owner_id']): ?>
+            <p class="muted" style="margin-top:12px">To jest Twoje mieszkanie.</p>
+          <?php else: ?>
+            <div style="margin-top:12px">
+              <a class="btn btn-primary" href="book_property.php?id=<?=intval($id)?>">Rezerwuj</a>
+            </div>
+          <?php endif; ?>
+        <?php else: ?>
+          <div style="margin-top:12px">
+            <p>Aby zarezerwować to mieszkanie, <a class="btn btn-primary" href="login.php">zaloguj się</a> lub <a href="register.php">zarejestruj</a>.</p>
+          </div>
+        <?php endif; ?>
+      <?php endif; ?>
+
       <?php if (!empty($msg_errors)): ?>
         <div class="alert alert-danger">
           <?php foreach ($msg_errors as $e): ?>
