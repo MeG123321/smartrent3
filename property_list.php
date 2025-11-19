@@ -33,8 +33,8 @@ if (!function_exists('format_price')) {
 $q = trim((string)($_GET['q'] ?? ''));
 $city = trim((string)($_GET['city'] ?? ''));
 
-// Build SQL with prepared params
-$sql = "SELECT id, title, city, price, image FROM properties WHERE 1=1";
+// Build SQL with prepared params - only show available properties
+$sql = "SELECT id, title, city, price, image FROM properties WHERE is_rented = 0";
 $params = [];
 
 if ($q !== '') {
